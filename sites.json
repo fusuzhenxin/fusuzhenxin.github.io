@@ -36,9 +36,75 @@
     "pages": 214
   },
   {
+    "title": "CCTest",
+    "url": "https://fusuzhenxin.github.io/relay-ai-directory/relay-cctest/",
+    "sitemap": "https://fusuzhenxin.github.io/relay-ai-directory/relay-cctest/sitemap.xml",
+    "pages": 8735
+  },
+  {
+    "title": "GrokCode",
+    "url": "https://fusuzhenxin.github.io/relay-grokcode/",
+    "sitemap": "https://fusuzhenxin.github.io/relay-grokcode/sitemap.xml",
+    "pages": 17013
+  },
+  {
     "title": "Help AIO",
     "url": "https://fusuzhenxin.github.io/relay-helpaio/",
     "sitemap": "https://fusuzhenxin.github.io/relay-helpaio/sitemap.xml",
     "pages": 62
+  },
+  {
+    "title": "HowToken",
+    "url": "https://fusuzhenxin.github.io/relay-howtok/",
+    "sitemap": "https://fusuzhenxin.github.io/relay-howtok/sitemap.xml",
+    "pages": 1342
+  },
+  {
+    "title": "锦囊 API 资料站",
+    "url": "https://fusuzhenxin.github.io/relay-claude-ranking/relay-jindage/",
+    "sitemap": "https://fusuzhenxin.github.io/relay-claude-ranking/relay-jindage/sitemap.xml",
+    "pages": 8499
+  },
+  {
+    "title": "模型检查站",
+    "url": "https://fusuzhenxin.github.io/relay-model-check/",
+    "sitemap": "https://fusuzhenxin.github.io/relay-model-check/sitemap.xml",
+    "pages": 16
+  },
+  {
+    "title": "AI 中转站实验室",
+    "url": "https://fusuzhenxin.github.io/relay-pulse/",
+    "sitemap": "https://fusuzhenxin.github.io/relay-pulse/sitemap.xml",
+    "pages": 4800
+  },
+  {
+    "title": "TokenCosting",
+    "url": "https://fusuzhenxin.github.io/relay-claude-ranking/relay-tokencosting/",
+    "sitemap": "https://fusuzhenxin.github.io/relay-claude-ranking/relay-tokencosting/sitemap.xml",
+    "pages": 1094
+  },
+  {
+    "title": "TokenPrice",
+    "url": "https://fusuzhenxin.github.io/relay-price-compare/relay-tokenprice/",
+    "sitemap": "https://fusuzhenxin.github.io/relay-price-compare/relay-tokenprice/sitemap.xml",
+    "pages": 3952
+  },
+  {
+    "title": "中转查",
+    "url": "https://fusuzhenxin.github.io/relay-zhongzhuancha/",
+    "sitemap": "https://fusuzhenxin.github.io/relay-zhongzhuancha/sitemap.xml",
+    "pages": 783
+  },
+  {
+    "title": "中转站排行",
+    "url": "https://fusuzhenxin.github.io/relay-zhongzhuanzhanrank/",
+    "sitemap": "https://fusuzhenxin.github.io/relay-zhongzhuanzhanrank/sitemap.xml",
+    "pages": 32
+  },
+  {
+    "title": "最全 API 导航",
+    "url": "https://fusuzhenxin.github.io/relay-zuiquanapi/",
+    "sitemap": "https://fusuzhenxin.github.io/relay-zuiquanapi/sitemap.xml",
+    "pages": 32
   }
 ]

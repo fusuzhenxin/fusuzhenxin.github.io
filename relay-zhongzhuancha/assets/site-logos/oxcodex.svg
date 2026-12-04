@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="t d">
+  <title id="t">oxcodex</title>
+  <desc id="d">oxcodex monogram: an O and an X interlocked.</desc>
+  <defs>
+    <linearGradient id="bg" x1="64" y1="32" x2="448" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#131A22"/>
+      <stop offset="1" stop-color="#05070A"/>
+    </linearGradient>
+    <linearGradient id="fg" x1="96" y1="120" x2="420" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8AF7D0"/>
+      <stop offset="0.5" stop-color="#35D6A2"/>
+      <stop offset="1" stop-color="#1FB6FF"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#bg)"/>
+  <rect x="16.75" y="16.75" width="478.5" height="478.5" rx="111.25" fill="none" stroke="#FFFFFF" stroke-opacity="0.10" stroke-width="1.5"/>
+  <circle cx="210" cy="256" r="98" fill="none" stroke="url(#fg)" stroke-width="44"/>
+  <g stroke="url(#fg)" stroke-width="42" stroke-linecap="round">
+    <path d="M284 178 L402 334"/>
+    <path d="M402 178 L284 334"/>
+  </g>
+</svg>

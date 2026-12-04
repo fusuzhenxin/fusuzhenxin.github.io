@@ -1,0 +1,1844 @@
+/* ============================================================
+   GROK DOCS THEME v5 — 对标 docs.x.ai/grok/faq
+   实测参考站 token：
+     bg-base        #111718  对标 priceai.cc 青灰底
+     text           #d7e1de / #c8d2cf / muted #9eaaa7
+     accent         PriceAI mint #65cc8c
+     font           PingFang SC + 系统无衬线
+     radius         lg .5rem · 2xl 1rem · 3xl 1.5rem
+   ============================================================ */
+
+html, body, .shell {
+  color-scheme: dark !important;
+  /* 卡片体系：站点强制深色时，不跟随系统 light 的 commerce-ink 黑字 */
+  --commerce-ink: #d7e1de !important;
+  --commerce-muted: #9eaaa7 !important;
+  --commerce-surface: #182122 !important;
+  --commerce-surface-soft: #1b2526 !important;
+  --commerce-border: #263334 !important;
+  --commerce-accent: #65cc8c !important;
+  --commerce-price: #d7e1de !important;
+  --commerce-ok: #77d59c !important;
+  --commerce-danger: #e99a8d !important;
+  --gk-bg: #111718;
+  --gk-inset: #0d1213;
+  --gk-l1: #182122;
+  --gk-l2: #1b2526;
+  --gk-l3: #1e292a;
+  --gk-l4: #243032;
+  --gk-card: #182122;
+  --gk-text: #d7e1de;
+  --gk-text-2: #c8d2cf;
+  --gk-muted: #9eaaa7;
+  --gk-faint: #879693;
+  --gk-border: #263334;
+  --gk-border-strong: #9aaaa638;
+  --gk-accent: #65cc8c;
+  --gk-accent-2: #7dd9a0;
+  --gk-accent-soft: rgba(101, 204, 140, 0.14);
+  --pai-ok: #77d59c;
+  --pai-oos: #e99a8d;
+  --pai-info: #96bfdc;
+  --gk-violet: #ac4bff;
+  --gk-violet-soft: rgba(172, 75, 255, 0.12);
+  --gk-radius-sm: 0.5rem;
+  --gk-radius: 1rem;
+  --gk-radius-lg: 1.5rem;
+
+  /* 覆盖设计系统 token —— globals 内 color: var(--text) 会跟随这里 */
+  --bg: var(--gk-bg) !important;
+  --bg-elevated: var(--gk-l1) !important;
+  --bg-muted: var(--gk-l2) !important;
+  --text: var(--gk-text) !important;
+  --text-muted: var(--gk-muted) !important;
+  --border: var(--gk-border) !important;
+  --accent: var(--gk-accent) !important;
+  --accent-soft: var(--gk-accent-soft) !important;
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35) !important;
+  --radius: var(--gk-radius) !important;
+
+  --home-bg: var(--gk-bg) !important;
+  --home-surface: var(--gk-card) !important;
+  --home-muted-bg: var(--gk-l2) !important;
+  --home-text: var(--gk-text) !important;
+  --home-muted: var(--gk-muted) !important;
+  --home-border: var(--gk-border) !important;
+  --home-accent: var(--gk-accent) !important;
+  --home-accent-soft: var(--gk-accent-soft) !important;
+  --home-radius: var(--gk-radius) !important;
+  --home-ink: var(--gk-text) !important;
+
+  --fg: var(--gk-text) !important;
+  --muted: var(--gk-muted) !important;
+
+  /* 语义色：深色底可读（浅底 chip 仍可自带背景） */
+  --ok: #77d59c !important;
+  --ok-fg: #9ae6b8 !important;
+  --ok-bg: rgba(101, 204, 140, 0.16) !important;
+  --warn: #fb923c !important;
+  --warn-fg: #fdba74 !important;
+  --warn-bg: rgba(251, 146, 60, 0.14) !important;
+  --danger: #f87171 !important;
+  --danger-fg: #fca5a5 !important;
+  --danger-bg: rgba(248, 113, 113, 0.14) !important;
+  --price: #fb7185 !important;
+  --price-soft: rgba(251, 113, 133, 0.12) !important;
+
+  /* 对标 priceai：色盘辉光，不用死黑渐变 */
+  background-color: var(--gk-bg) !important;
+  background-image:
+    radial-gradient(120% 70% at 50% -20%, color-mix(in srgb, var(--gk-accent) 14%, transparent), transparent 55%),
+    radial-gradient(90% 45% at 85% 0%, color-mix(in srgb, var(--gk-violet) 8%, transparent), transparent 50%),
+    linear-gradient(180deg, var(--gk-bg) 0%, var(--gk-bg) 55%, var(--gk-inset) 100%) !important;
+  background-attachment: fixed !important;
+  color: var(--gk-text) !important;
+  font-family: "Universal Sans", "universalSans", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans SC", "PingFang SC",
+    "Microsoft YaHei", sans-serif !important;
+  font-feature-settings: "cv11", "ss01" !important;
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: -0.011em;
+}
+
+html, body {
+  min-height: 100%;
+  background-color: var(--gk-bg) !important;
+  color: var(--gk-text) !important;
+}
+
+#__next, main, .shell__main, .shell main {
+  background-color: transparent !important;
+  color: inherit !important;
+}
+
+/* ============ 顶部栏：暗色细边 ============ */
+.shell .site-header {
+  background: color-mix(in srgb, var(--gk-bg) 88%, transparent) !important;
+  -webkit-backdrop-filter: saturate(140%) blur(16px) !important;
+  backdrop-filter: saturate(140%) blur(16px) !important;
+  border-bottom: 1px solid var(--gk-border) !important;
+  box-shadow: none !important;
+}
+
+.shell .brand__name {
+  font-weight: 600 !important;
+  letter-spacing: -0.03em !important;
+  color: #fff !important;
+  background: none !important;
+  -webkit-text-fill-color: #fff !important;
+  text-shadow: none !important;
+}
+
+.shell .brand__name::before {
+  content: "" !important;
+  display: inline-block;
+  width: 0.7em;
+  height: 0.7em;
+  margin-right: 0.45em;
+  vertical-align: -0.05em;
+  background: linear-gradient(135deg, var(--gk-accent-2), var(--gk-accent)) !important;
+  border-radius: 4px !important;
+  box-shadow: 0 0 12px rgba(0, 215, 148, 0.35);
+}
+
+.shell .nav a {
+  color: var(--gk-muted) !important;
+  font-weight: 500 !important;
+  font-size: 0.875rem !important;
+  border-radius: 0.5rem !important;
+  padding: 0.4rem 0.7rem !important;
+}
+
+.shell .nav a:hover {
+  color: var(--gk-text) !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+}
+
+.shell .nav a[data-active="true"] {
+  color: #fff !important;
+  background: var(--gk-accent-soft) !important;
+}
+
+.shell .header-actions .btn,
+.shell .lang-switch__select {
+  border: 1px solid var(--gk-border) !important;
+  background: rgba(255, 255, 255, 0.03) !important;
+  color: var(--gk-text) !important;
+  border-radius: 0.5rem !important;
+}
+
+.shell .theme-toggle {
+  display: none !important;
+}
+
+/* ============ 按钮 ============ */
+.shell :where(.btn-primary, a.btn-primary, .row-actions .btn-primary) {
+  background: linear-gradient(180deg, var(--gk-accent-2), var(--gk-accent)) !important;
+  color: #04120a !important;
+  border: 0 !important;
+  border-radius: 0.5rem !important;
+  font-weight: 600 !important;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.15) inset, 0 4px 16px rgba(0, 199, 88, 0.25) !important;
+}
+
+.shell :where(.btn-primary, a.btn-primary):hover {
+  background: linear-gradient(180deg, #00e39b, #00d274) !important;
+  transform: translateY(-1px);
+}
+
+.shell :where(.btn, .btn-secondary, .btn-ghost, a.btn-secondary) {
+  border-radius: 0.5rem !important;
+  border: 1px solid var(--gk-border-strong) !important;
+  background: rgba(255, 255, 255, 0.03) !important;
+  color: var(--gk-text) !important;
+}
+
+/* ============ 卡片 / 面板：层次灰 ============ */
+.shell :where(
+  .stat-card, .path-card, .module-card, .panel, .card, .table-wrap,
+  .channel-card, .offer-card, .feed-card, .section-card, .faq-item,
+  .channels-toolbar, .rank-toolbar, .price-quick, .products-platform-section,
+  .ch-more-filters, .watch-dock__panel, .submission-center, .qq-join-panel
+) {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.005)), var(--gk-card) !important;
+  border: 1px solid var(--gk-border) !important;
+  border-radius: var(--gk-radius) !important;
+  box-shadow: none !important;
+  color: var(--gk-text-2) !important;
+}
+
+.shell :where(.path-card, .module-card, .card, .channel-card, .offer-card):hover {
+  border-color: rgba(0, 199, 88, 0.3) !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3) !important;
+  transform: none !important;
+}
+
+/* ============ Hero：克制的大字号 ============ */
+.shell :where(.hero, .home-hero, .page-hero, .landing-hero) {
+  position: relative;
+  border: 1px solid var(--gk-border);
+  border-radius: var(--gk-radius-lg) !important;
+  background:
+    radial-gradient(ellipse 70% 55% at 50% -15%, rgba(0, 199, 88, 0.08), transparent 60%),
+    var(--gk-l1);
+  box-shadow: none !important;
+  overflow: hidden;
+}
+
+.shell :where(.hero h1, .home-hero h1, .page-hero h1, .hero__title) {
+  font-size: clamp(2rem, 4.2vw, 3.2rem) !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.035em !important;
+  line-height: 1.1 !important;
+  color: #fff !important;
+  background: none !important;
+  -webkit-text-fill-color: #fff !important;
+}
+
+.shell :where(.hero p, .home-hero p, .hero__lead) {
+  color: var(--gk-muted) !important;
+  font-size: 1.02rem !important;
+  line-height: 1.6 !important;
+}
+
+/* ============ 表格 ============ */
+.shell :where(th, .col-n, .col-goods, .col-shop, .col-kind, .col-time, .col-stock, .col-act) {
+  color: var(--gk-faint) !important;
+  font-weight: 500 !important;
+  font-size: 0.72rem !important;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom-color: var(--gk-border) !important;
+  background: transparent !important;
+}
+
+.shell :where(td) {
+  border-bottom-color: var(--gk-border) !important;
+  color: var(--gk-text-2) !important;
+}
+
+.shell :where(tr:hover td) {
+  background: rgba(255, 255, 255, 0.025) !important;
+}
+
+/* ============ 输入 ============ */
+.shell :where(.input, .select, input[type="text"], input[type="search"], select, textarea) {
+  background: var(--gk-inset) !important;
+  border: 1px solid var(--gk-border-strong) !important;
+  color: var(--gk-text) !important;
+  border-radius: var(--gk-radius-sm) !important;
+}
+
+.shell :where(.input, .select, input, select, textarea):focus-visible {
+  border-color: rgba(0, 199, 88, 0.55) !important;
+  box-shadow: 0 0 0 3px rgba(0, 199, 88, 0.15) !important;
+  outline: none !important;
+}
+
+/* ============ 徽标 / 链接 ============ */
+.shell :where(.badge, .chip, .tag, .pill, .site-rec-card__tag, .ch-dot) {
+  background: var(--gk-violet-soft) !important;
+  color: #d8b9ff !important;
+  border: 1px solid rgba(172, 75, 255, 0.25) !important;
+  border-radius: 999px !important;
+}
+
+.shell main a:not(.btn):not(.btn-primary):not(.nav a):not(.brand) {
+  color: var(--gk-accent-2);
+}
+
+.shell main a:not(.btn):not(.btn-primary):hover {
+  color: #0ee08f;
+}
+
+/* ============ 文字层级 ============ */
+.shell :where(h1, h2, h3) {
+  color: var(--gk-text) !important;
+  letter-spacing: -0.03em !important;
+  font-weight: 600 !important;
+  text-shadow: none !important;
+}
+
+.shell :where(.muted, [class*="__desc"], [class*="__hint"], [class*="__sub"], [class*="__label"], .channels-footnote, .col-warranty, .col-time, .col-stock) {
+  color: var(--gk-muted) !important;
+}
+
+.shell :where(.price, .price-value, .amount, .price-main, .price-main__yen, .price-quick__price, .price-quick__yen, .ch-stat__value, .pb-price) {
+  color: var(--gk-accent-2) !important;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600 !important;
+}
+
+/* ============ 页脚 ============ */
+.shell .site-footer {
+  background: transparent !important;
+  border-top: 1px solid var(--gk-border) !important;
+  color: var(--gk-muted) !important;
+}
+
+.shell .site-footer a {
+  color: var(--gk-text-2) !important;
+}
+
+.shell .site-footer a:hover {
+  color: #fff !important;
+}
+
+/* ============ 交互态 ============ */
+.shell :where(.platform-tab, .rank-sort-pill, .rank-view-btn, .price-preset) {
+  background: rgba(255, 255, 255, 0.03) !important;
+  border: 1px solid var(--gk-border-strong) !important;
+  color: var(--gk-text-2) !important;
+  border-radius: 0.5rem !important;
+}
+
+.shell :where(.platform-tab[data-active="true"], .platform-tab.is-active, .rank-sort-pill[data-active="true"], .rank-sort-pill.is-active, .rank-view-btn[data-active="true"], .rank-view-btn.is-active) {
+  background: var(--gk-accent-soft) !important;
+  border-color: rgba(0, 199, 88, 0.35) !important;
+  color: #fff !important;
+}
+
+.shell :where(.price-quick__card, .site-rec-card, .content-related__card, .product-cell, .compare-check, .lowest-merchant) {
+  background: var(--gk-l1) !important;
+  border: 1px solid var(--gk-border) !important;
+  border-radius: var(--gk-radius-sm) !important;
+  color: var(--gk-text-2) !important;
+}
+
+.shell :where(.price-quick__card:hover, .site-rec-card:hover, .content-related__card:hover) {
+  border-color: rgba(0, 199, 88, 0.3) !important;
+  background: var(--gk-l2) !important;
+}
+
+/* 等宽数字/代码风格 */
+.shell :where(code, .kbd, [class*="__code"]) {
+  font-family: "GeistMono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+  font-size: 0.85em !important;
+  color: var(--gk-text-2) !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+  border-radius: 6px;
+}
+
+/* 内联浅色兜底 */
+.shell [style*="background:#fff"],
+.shell [style*="background: #fff"],
+.shell [style*="background:#ffffff"],
+.shell [style*="background-color:#fff"] {
+  background: var(--gk-card) !important;
+}
+
+.shell [style*="background:#fff"]:where(.btn, button),
+.shell [style*="background:#ffffff"]:where(.btn, button) {
+  background: linear-gradient(180deg, var(--gk-accent-2), var(--gk-accent)) !important;
+  color: #04120a !important;
+}
+
+.shell :where(hr, [class*="__divider"], [class*="__sep"]) {
+  border-color: var(--gk-border) !important;
+  background: var(--gk-border) !important;
+}
+
+.shell :where(a, button):focus-visible {
+  outline: 2px solid rgba(0, 199, 88, 0.55) !important;
+  outline-offset: 2px;
+}
+
+.shell ::-webkit-scrollbar-thumb,
+body ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.13);
+  border-radius: 999px;
+}
+
+.shell,
+html,
+body {
+  scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
+}
+
+
+/* ============================================================
+   V6 CHANNELS + HOME HERO — docs.x.ai density polish
+   Focus: /channels toolbar, hero, rank table, price-quick, platform tabs
+   ============================================================ */
+
+/* Channels page hero */
+.shell :where(.ch-hero) {
+  position: relative;
+  border: 1px solid var(--gk-border) !important;
+  border-radius: var(--gk-radius-lg) !important;
+  background:
+    radial-gradient(ellipse 75% 60% at 20% -10%, rgba(0, 199, 88, 0.1), transparent 55%),
+    radial-gradient(ellipse 50% 40% at 90% 0%, rgba(172, 75, 255, 0.06), transparent 50%),
+    var(--gk-l1) !important;
+  padding: clamp(1.25rem, 3vw, 2rem) !important;
+  box-shadow: none !important;
+  overflow: hidden;
+}
+
+.shell :where(.ch-hero__eyebrow, .home-hero__eyebrow, .home-entry-card__eyebrow) {
+  color: var(--gk-accent-2) !important;
+  font-size: 0.78rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase !important;
+}
+
+.shell :where(.ch-hero__title, .home-hero__title) {
+  color: #fff !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.035em !important;
+  line-height: 1.12 !important;
+  background: none !important;
+  -webkit-text-fill-color: #fff !important;
+  text-shadow: none !important;
+}
+
+.shell :where(.ch-hero__copy, .ch-hero__meta, .home-hero__copy) {
+  color: var(--gk-muted) !important;
+  line-height: 1.6 !important;
+}
+
+/* Home hero layout */
+.shell :where(.home-hero) {
+  border: 1px solid var(--gk-border) !important;
+  border-radius: var(--gk-radius-lg) !important;
+  background:
+    radial-gradient(ellipse 80% 55% at 50% -20%, rgba(0, 199, 88, 0.09), transparent 60%),
+    var(--gk-l1) !important;
+  overflow: hidden;
+}
+
+.shell :where(.home-hero__bg, .home-hero__bg-fade) {
+  opacity: 0.35 !important;
+  filter: saturate(0.7) brightness(0.55) !important;
+}
+
+.shell :where(.home-hero__stat, .home-intel__stat, .ch-stat) {
+  background: rgba(255, 255, 255, 0.03) !important;
+  border: 1px solid var(--gk-border) !important;
+  border-radius: var(--gk-radius-sm) !important;
+  color: var(--gk-text-2) !important;
+}
+
+.shell :where(.home-entry-card__title, .home-section__title, .rank-toolbar__title, .price-quick__title) {
+  color: #fff !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.025em !important;
+}
+
+.shell :where(.home-entry-card__desc, .home-entry-card__cta, .price-quick__label, .channels-footnote) {
+  color: var(--gk-muted) !important;
+}
+
+.shell :where(.home-price-pill, .home-top3__card, .home-intel__chip, .brand-chip) {
+  background: var(--gk-card) !important;
+  border: 1px solid var(--gk-border) !important;
+  border-radius: var(--gk-radius-sm) !important;
+  color: var(--gk-text-2) !important;
+}
+
+.shell :where(.home-price-pill:hover, .home-top3__card:hover) {
+  border-color: rgba(0, 199, 88, 0.35) !important;
+  background: var(--gk-l2) !important;
+}
+
+.shell :where(.home-price-pill__price, .price-main, .price-main__yen, .price-quick__price, .price-quick__yen) {
+  color: var(--gk-accent-2) !important;
+  font-weight: 650 !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+/* Channels toolbar — dense docs-like control bar */
+.shell :where(.channels-toolbar, .rank-toolbar, .ch-more-filters, .products-platform-section) {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent), var(--gk-card) !important;
+  border: 1px solid var(--gk-border) !important;
+  border-radius: var(--gk-radius) !important;
+  box-shadow: none !important;
+}
+
+.shell :where(
+  .channels-toolbar__dash,
+  .channels-toolbar__more,
+  .channels-toolbar__more-body,
+  .channels-toolbar__presets,
+  .channels-toolbar__price-range,
+  .ch-more-filters__body,
+  .ch-toolbar__right,
+  .rank-toolbar__top,
+  .rank-toolbar__sorts,
+  .rank-toolbar__view
+) {
+  background: transparent !important;
+  border-color: var(--gk-border) !important;
+  color: var(--gk-text-2) !important;
+}
+
+.shell :where(.channels-toolbar__more-sum, .price-quick-details__sum, .channels-toolbar__yen) {
+  color: var(--gk-muted) !important;
+}
+
+.shell :where(
+  .channels-toolbar select,
+  .channels-toolbar input,
+  .channels-toolbar .custom-select,
+  .global-search__input,
+  .global-search__form,
+  .site-header__search input
+) {
+  background: var(--gk-inset) !important;
+  border: 1px solid var(--gk-border-strong) !important;
+  color: var(--gk-text) !important;
+  border-radius: var(--gk-radius-sm) !important;
+}
+
+.shell :where(.global-search__btn, .price-preset, .rank-sort-pill, .rank-view-btn, .platform-tab) {
+  background: rgba(255, 255, 255, 0.03) !important;
+  border: 1px solid var(--gk-border-strong) !important;
+  color: var(--gk-text-2) !important;
+  border-radius: var(--gk-radius-sm) !important;
+  box-shadow: none !important;
+}
+
+.shell :where(
+  .price-preset:hover,
+  .rank-sort-pill:hover,
+  .rank-view-btn:hover,
+  .platform-tab:hover,
+  .global-search__btn:hover
+) {
+  border-color: rgba(0, 199, 88, 0.35) !important;
+  color: #fff !important;
+  background: rgba(0, 199, 88, 0.08) !important;
+}
+
+.shell :where(
+  .price-preset[data-active="true"],
+  .price-preset.is-active,
+  .rank-sort-pill[data-active="true"],
+  .rank-sort-pill.is-active,
+  .rank-view-btn[data-active="true"],
+  .rank-view-btn.is-active,
+  .platform-tab[data-active="true"],
+  .platform-tab.is-active
+) {
+  background: var(--gk-accent-soft) !important;
+  border-color: rgba(0, 199, 88, 0.4) !important;
+  color: #fff !important;
+}
+
+/* Platform tabs strip */
+.shell :where(.platform-tabs) {
+  gap: 0.4rem !important;
+}
+
+.shell :where(.platform-tab__label) {
+  color: inherit !important;
+}
+
+.shell :where(.platform-tab__all-dot) {
+  background: var(--gk-accent) !important;
+  box-shadow: 0 0 8px rgba(0, 199, 88, 0.45);
+}
+
+/* Price quick board */
+.shell :where(.price-quick) {
+  background: var(--gk-card) !important;
+  border: 1px solid var(--gk-border) !important;
+  border-radius: var(--gk-radius) !important;
+}
+
+.shell :where(.price-quick__head, .price-quick__grid) {
+  background: transparent !important;
+}
+
+.shell :where(.price-quick__card) {
+  background: var(--gk-l1) !important;
+  border: 1px solid var(--gk-border) !important;
+  border-radius: var(--gk-radius-sm) !important;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.shell :where(.price-quick__card:hover) {
+  border-color: rgba(0, 199, 88, 0.35) !important;
+  background: var(--gk-l2) !important;
+}
+
+.shell :where(.price-quick__all, .price-quick-details, .price-quick-details__sum) {
+  color: var(--gk-muted) !important;
+  background: transparent !important;
+  border-color: var(--gk-border) !important;
+}
+
+/* Product cells / compare / table */
+.shell :where(.product-cell, .compare-check, .lowest-merchant) {
+  background: rgba(255, 255, 255, 0.02) !important;
+  border: 1px solid var(--gk-border) !important;
+  border-radius: 0.5rem !important;
+  color: var(--gk-text-2) !important;
+}
+
+.shell :where(.product-cell__text, .compare-check__txt) {
+  color: var(--gk-muted) !important;
+}
+
+.shell :where(.table-wrap, .data-table, .rank-table) {
+  background: var(--gk-card) !important;
+  border: 1px solid var(--gk-border) !important;
+  border-radius: var(--gk-radius) !important;
+  overflow: hidden;
+}
+
+.shell :where(.rank-table th, .data-table th, table th) {
+  background: rgba(255, 255, 255, 0.02) !important;
+  color: var(--gk-faint) !important;
+  border-bottom: 1px solid var(--gk-border) !important;
+}
+
+.shell :where(.rank-table td, .data-table td, table td) {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+  color: var(--gk-text-2) !important;
+}
+
+.shell :where(.rank-table tr:hover td, .data-table tr:hover td) {
+  background: rgba(0, 199, 88, 0.05) !important;
+}
+
+.shell :where(.col-product, .col-merchant, .col-compare, .col-actions, .col-warranty, .col-time, .col-stock) {
+  color: var(--gk-muted) !important;
+}
+
+/* Watch dock / side panels */
+.shell :where(.watch-dock__panel, .qq-join-panel, .submission-center) {
+  background: rgba(10, 10, 10, 0.92) !important;
+  border: 1px solid var(--gk-border-strong) !important;
+  border-radius: var(--gk-radius) !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  color: var(--gk-text-2) !important;
+}
+
+.shell :where(.watch-dock__head, .watch-dock__foot, .watch-dock__body, .watch-dock__sec) {
+  border-color: var(--gk-border) !important;
+  color: var(--gk-text-2) !important;
+}
+
+.shell :where(.watch-dock__tab, .watch-dock__close, .watch-dock__sec-link) {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid var(--gk-border) !important;
+  color: var(--gk-text-2) !important;
+  border-radius: 0.5rem !important;
+}
+
+.shell :where(.watch-dock__tab:hover, .watch-dock__sec-link:hover) {
+  border-color: rgba(0, 199, 88, 0.35) !important;
+  color: #fff !important;
+}
+
+/* Rec cards on channels */
+.shell :where(.site-rec-card, .content-related__card) {
+  background: var(--gk-l1) !important;
+  border: 1px solid var(--gk-border) !important;
+  border-radius: var(--gk-radius-sm) !important;
+}
+
+.shell :where(.site-rec-card:hover, .content-related__card:hover) {
+  border-color: rgba(0, 199, 88, 0.3) !important;
+  background: var(--gk-l2) !important;
+}
+
+.shell :where(.site-rec-card__brand, .site-rec-card__cta, .content-related__name) {
+  color: var(--gk-text) !important;
+}
+
+.shell :where(.site-rec-card__tag) {
+  background: var(--gk-violet-soft) !important;
+  color: #d8b9ff !important;
+  border: 1px solid rgba(172, 75, 255, 0.25) !important;
+}
+
+/* Density: tighten channels main spacing slightly */
+.shell main :where(.channels-toolbar, .rank-toolbar, .price-quick, .ch-hero, .products-platform-section) {
+  margin-block: 0.75rem;
+}
+
+
+/* ============================================================
+   V7 PRICE QUERY LIST (rank-table / 价格查询列表)
+   From user screenshot: dense table, green active sort, product rows
+   ============================================================ */
+
+.shell :where(.rank-toolbar, .rank-toolbar__top, .rank-toolbar__sorts, .rank-toolbar__view) {
+  background: transparent !important;
+  border-color: var(--gk-border) !important;
+}
+
+.shell :where(.rank-toolbar) {
+  background: linear-gradient(180deg, rgba(255,255,255,.025), transparent), var(--gk-card) !important;
+  border: 1px solid var(--gk-border) !important;
+  border-radius: var(--gk-radius) !important;
+  padding: 0.85rem 1rem !important;
+}
+
+.shell :where(.rank-toolbar__title) {
+  color: #fff !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.02em !important;
+  font-size: 1rem !important;
+}
+
+.shell :where(.rank-toolbar__meta, .rank-toolbar .muted) {
+  color: var(--gk-muted) !important;
+  font-size: 0.82rem !important;
+}
+
+/* sort pills: inactive zinc, active Grok green solid */
+.shell :where(.rank-sort-pill, .rank-view-btn) {
+  background: rgba(255,255,255,.03) !important;
+  border: 1px solid var(--gk-border-strong) !important;
+  color: var(--gk-text-2) !important;
+  border-radius: 999px !important;
+  font-size: 0.82rem !important;
+  font-weight: 500 !important;
+  padding: 0.35rem 0.75rem !important;
+  box-shadow: none !important;
+}
+
+.shell :where(.rank-sort-pill:hover, .rank-view-btn:hover) {
+  border-color: rgba(0,199,88,.4) !important;
+  color: #fff !important;
+  background: rgba(0,199,88,.08) !important;
+}
+
+.shell :where(
+  .rank-sort-pill[data-active="true"],
+  .rank-sort-pill.is-active,
+  .rank-sort-pill[aria-pressed="true"],
+  .rank-view-btn[data-active="true"],
+  .rank-view-btn.is-active,
+  .rank-view-btn[aria-pressed="true"]
+) {
+  background: linear-gradient(180deg, #00d294, #00c758) !important;
+  border-color: transparent !important;
+  color: #04120a !important;
+  font-weight: 650 !important;
+  box-shadow: 0 1px 0 rgba(255,255,255,.12) inset, 0 4px 12px rgba(0,199,88,.25) !important;
+}
+
+/* table shell */
+.shell :where(.table-wrap, .rank-table-wrap) {
+  background: var(--gk-card) !important;
+  border: 1px solid var(--gk-border) !important;
+  border-radius: var(--gk-radius) !important;
+  overflow: hidden !important;
+  box-shadow: none !important;
+}
+
+.shell :where(.rank-table, .data-table, table.rank-table) {
+  width: 100% !important;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  background: transparent !important;
+  color: var(--gk-text-2) !important;
+}
+
+/* column headers */
+.shell :where(.rank-table thead th, .rank-table th, .data-table th) {
+  background: rgba(255,255,255,.02) !important;
+  color: var(--gk-faint) !important;
+  font-size: 0.72rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.04em !important;
+  text-transform: uppercase !important;
+  border-bottom: 1px solid var(--gk-border) !important;
+  padding: 0.7rem 0.65rem !important;
+  white-space: nowrap !important;
+}
+
+/* platform group header row e.g. ChatGPT 8 款 */
+.shell :where(
+  .rank-table .group-row,
+  .rank-table tr.group,
+  .rank-table tr[data-group],
+  .rank-group-row,
+  .rank-table .platform-group,
+  .rank-table tbody tr.platform-header,
+  .rank-table .section-row
+) {
+  background: rgba(0,199,88,.08) !important;
+}
+
+.shell :where(
+  .rank-table .group-row td,
+  .rank-table tr.group td,
+  .rank-table tr[data-group] td,
+  .rank-group-row td,
+  .rank-table .platform-group td,
+  .rank-table tbody tr.platform-header td,
+  .rank-table .section-row td
+) {
+  color: var(--gk-accent-2) !important;
+  font-weight: 650 !important;
+  font-size: 0.85rem !important;
+  border-bottom: 1px solid rgba(0,199,88,.18) !important;
+  padding: 0.55rem 0.65rem !important;
+}
+
+/* product rows */
+.shell :where(.rank-table tbody tr, .data-table tbody tr) {
+  background: transparent !important;
+  transition: background 0.12s ease;
+}
+
+.shell :where(.rank-table tbody tr:nth-child(even), .data-table tbody tr:nth-child(even)) {
+  background: rgba(255,255,255,.015) !important;
+}
+
+.shell :where(.rank-table tbody tr:hover, .data-table tbody tr:hover) {
+  background: rgba(0,199,88,.05) !important;
+}
+
+.shell :where(.rank-table td, .data-table td) {
+  border-bottom: 1px solid rgba(255,255,255,.05) !important;
+  color: var(--gk-text-2) !important;
+  padding: 0.7rem 0.65rem !important;
+  vertical-align: middle !important;
+  font-size: 0.875rem !important;
+}
+
+/* rank number badge */
+.shell :where(.rank-no, .rank-badge, .col-n .badge, .rank-index) {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-width: 1.4rem !important;
+  height: 1.4rem !important;
+  border-radius: 0.35rem !important;
+  background: rgba(255,140,0,.18) !important;
+  color: #ffb96d !important;
+  border: 1px solid rgba(255,140,0,.28) !important;
+  font-weight: 700 !important;
+  font-size: 0.75rem !important;
+}
+
+.shell :where(.rank-no.is-top, .rank-badge.is-1, .rank-index[data-rank="1"]) {
+  background: rgba(255,140,0,.22) !important;
+  color: #ffb96d !important;
+}
+
+/* product cell */
+.shell :where(.product-cell) {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.65rem !important;
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+}
+
+.shell :where(.product-cell img, .product-cell__icon, .product-cell__logo) {
+  width: 2rem !important;
+  height: 2rem !important;
+  border-radius: 0.5rem !important;
+  background: rgba(255,255,255,.04) !important;
+  border: 1px solid var(--gk-border) !important;
+  object-fit: cover !important;
+}
+
+.shell :where(.product-cell__name, .product-cell__title) {
+  color: #fff !important;
+  font-weight: 600 !important;
+  font-size: 0.9rem !important;
+  letter-spacing: -0.01em !important;
+}
+
+.shell :where(.product-cell__text, .product-cell__sub, .product-cell__desc) {
+  color: var(--gk-muted) !important;
+  font-size: 0.78rem !important;
+}
+
+/* stock / 有货 badge */
+.shell :where(.stock-ok, .badge-stock, .tag-stock, [class*="in-stock"], .product-cell .badge) {
+  background: rgba(0,199,88,.12) !important;
+  color: #7bf1a8 !important;
+  border: 1px solid rgba(0,199,88,.28) !important;
+  border-radius: 999px !important;
+  font-size: 0.72rem !important;
+  font-weight: 600 !important;
+}
+
+.shell :where(.product-cell .tag) {
+  background: var(--gk-violet-soft) !important;
+  color: #d8b9ff !important;
+  border: 1px solid rgba(172,75,255,.28) !important;
+  border-radius: 999px !important;
+  font-size: 0.7rem !important;
+}
+
+/* 上新标：白字 + 红橙底（与 globals .badge-new 一致，勿套 violet） */
+.shell :where(.tag-new, .badge-new) {
+  background: linear-gradient(135deg, #ef4444, #f97316) !important;
+  color: #fff !important;
+  border: 1px solid rgba(239, 68, 68, 0.45) !important;
+  border-radius: 0.25rem !important;
+  font-size: 0.68rem !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.04em !important;
+  box-shadow: 0 0 0 1px rgba(239, 68, 68, 0.25) !important;
+}
+
+/* prices */
+.shell :where(
+  .price-main,
+  .price-main__yen,
+  .col-price,
+  .rank-table .price,
+  .lowest-price,
+  .price-value
+) {
+  color: var(--gk-accent-2) !important;
+  font-weight: 700 !important;
+  font-variant-numeric: tabular-nums !important;
+  font-size: 0.95rem !important;
+}
+
+.shell :where(.price-sub, .warranty-price, .col-warranty .price) {
+  color: var(--gk-text-2) !important;
+  font-weight: 600 !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+.shell :where(.warranty-meta, .col-warranty .muted, .col-stock, .col-time, .lowest-merchant__code) {
+  color: var(--gk-muted) !important;
+  font-size: 0.78rem !important;
+}
+
+/* merchant / channel */
+.shell :where(.lowest-merchant, .col-merchant, .merchant-cell) {
+  color: var(--gk-text-2) !important;
+  background: transparent !important;
+  border: 0 !important;
+}
+
+.shell :where(.lowest-merchant__name) {
+  color: #e4e4e7 !important;
+  font-weight: 500 !important;
+}
+
+/* row action buttons 比价 / 买 */
+.shell :where(.row-actions .btn, .row-actions a.btn, .rank-table .btn) {
+  border-radius: 0.5rem !important;
+  font-size: 0.78rem !important;
+  font-weight: 600 !important;
+  padding: 0.3rem 0.65rem !important;
+}
+
+.shell :where(.row-actions .btn-primary, .rank-table .btn-primary, .row-actions a.btn-primary) {
+  background: linear-gradient(180deg, #00d294, #00c758) !important;
+  color: #04120a !important;
+  border: 0 !important;
+  box-shadow: 0 1px 0 rgba(255,255,255,.12) inset !important;
+}
+
+.shell :where(.row-actions .btn-secondary, .row-actions .btn-ghost, .rank-table .btn-secondary) {
+  background: rgba(255,255,255,.03) !important;
+  border: 1px solid var(--gk-border-strong) !important;
+  color: var(--gk-text) !important;
+}
+
+.shell :where(.row-actions .btn-secondary:hover, .row-actions .btn-ghost:hover) {
+  border-color: rgba(0,199,88,.4) !important;
+  background: rgba(0,199,88,.08) !important;
+}
+
+/* compare checkbox */
+.shell :where(.compare-check, .rank-table input[type="checkbox"]) {
+  accent-color: var(--gk-accent) !important;
+}
+
+.shell :where(.compare-check) {
+  background: rgba(255,255,255,.03) !important;
+  border: 1px solid var(--gk-border) !important;
+  border-radius: 0.4rem !important;
+}
+
+/* dense footer note under table */
+.shell :where(.channels-footnote, .rank-footnote) {
+  color: var(--gk-faint) !important;
+  font-size: 0.78rem !important;
+}
+
+/* ============================================================
+   V8 COLOR FIX — residual light surfaces, pixel-level polish
+   ============================================================ */
+
+/* Brand slogan and header pieces */
+.shell :where(.brand__slogan, .brand__tagline, .header-community, .header-actions-cluster) {
+  color: var(--gk-muted) !important;
+  background: transparent !important;
+}
+
+/* Footer / icp */
+.shell :where(.site-footer, .footer-qq, .icp-record, .footer-links) {
+  color: var(--gk-faint) !important;
+  background: transparent !important;
+  border-color: var(--gk-border) !important;
+}
+
+/* Mobile nav — only drawer/layer; NEVER style .mobile-nav wrapper (breaks burger) */
+.shell :where(.mobile-nav__drawer, .mobile-nav__panel) {
+  background: rgba(10,10,10,.98) !important;
+  border-color: var(--gk-border) !important;
+  color: var(--gk-text-2) !important;
+}
+.shell :where(.mobile-nav__links a, .mobile-nav a, .mobile-nav__link) {
+  color: var(--gk-text-2) !important;
+}
+.shell :where(.mobile-nav__links a:hover, .mobile-nav a:hover, .mobile-nav__link:hover) {
+  color: #fff !important;
+  background: rgba(0,199,88,.08) !important;
+}
+.shell .mobile-nav__toggle {
+  pointer-events: auto !important;
+  background: var(--bg-elevated, rgba(255,255,255,.06)) !important;
+  border: 1px solid var(--gk-border, var(--border)) !important;
+  color: var(--gk-text, var(--text)) !important;
+}
+
+/* Custom select */
+.shell :where(.custom-select, .custom-select option, select option) {
+  background: var(--gk-inset) !important;
+  color: var(--gk-text) !important;
+  border: 1px solid var(--gk-border-strong) !important;
+}
+
+/* Lang switch */
+.shell :where(.lang-switch__icon, .lang-switch__label) {
+  color: var(--gk-muted) !important;
+}
+.shell :where(.lang-switch__select) {
+  background: rgba(255,255,255,.03) !important;
+  color: var(--gk-text) !important;
+  border: 1px solid var(--gk-border) !important;
+}
+
+/* Tab labels */
+.shell :where(.platform-tab__label, .platform-tab__all-dot) {
+  color: var(--gk-text-2) !important;
+}
+.shell :where(.platform-tab[data-active="true"] .platform-tab__label, .platform-tab.is-active .platform-tab__label) {
+  color: #fff !important;
+}
+
+/* Sort/filter chips misc */
+.shell :where(.ch-fresh-toggle, .channels-toolbar__yen, .ch-stat__label) {
+  color: var(--gk-muted) !important;
+}
+.shell :where(.ch-stat__value) {
+  color: var(--gk-accent-2) !important;
+  font-weight: 650 !important;
+}
+
+/* Column headers — ensure no light bg */
+.shell :where(.col-actions, .col-compare, .col-merchant, .col-product, .col-stock, .col-time, .col-warranty) {
+  color: var(--gk-faint) !important;
+  background: transparent !important;
+}
+
+/* Price description */
+.shell :where(.channels-toolbar__more-sum, .channels-toolbar__price-range, .price-quick-details__sum) {
+  color: var(--gk-muted) !important;
+}
+
+/* Content related section */
+.shell :where(.content-related__grid, .content-related__head, .content-related__title) {
+  background: transparent !important;
+  color: var(--gk-text) !important;
+  border-color: var(--gk-border) !important;
+}
+
+/* Compare text */
+.shell :where(.compare-check__txt, .lowest-merchant__code) {
+  color: var(--gk-muted) !important;
+}
+
+/* Hero inner bits */
+.shell :where(.ch-hero__eyebrow, .ch-hero__copy, .ch-hero__meta) {
+  color: var(--gk-muted) !important;
+}
+.shell :where(.ch-hero__title) {
+  color: #fff !important;
+}
+
+/* Table header cells */
+.shell :where(.rank-table th, .data-table th) {
+  background: rgba(255,255,255,.02) !important;
+  color: var(--gk-faint) !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  letter-spacing: .04em !important;
+  font-size: .72rem !important;
+  border-bottom: 1px solid var(--gk-border) !important;
+}
+
+/* Platform group header row inside table */
+.shell :where(.rank-table .platform-group, .rank-table .section-row, .rank-table .group-row) {
+  background: rgba(0,199,88,.06) !important;
+}
+.shell :where(.rank-table .platform-group td, .rank-table .section-row td, .rank-table .group-row td) {
+  color: var(--gk-accent-2) !important;
+  font-weight: 650 !important;
+  font-size: .85rem !important;
+  border-bottom: 1px solid rgba(0,199,88,.15) !important;
+}
+
+/* All product-cell variants */
+.shell :where(.product-cell, .product-cell__name, .product-cell__text, .product-cell__title, .product-cell__desc, .product-cell__sub) {
+  color: var(--gk-text-2) !important;
+  background: transparent !important;
+}
+/* 商品名在表格里是 bare <strong>，不是 __name 类 — 必须单独拉回正文白 */
+.shell :where(
+  .product-cell__name,
+  .product-cell__title,
+  .product-cell strong,
+  .product-cell__text strong,
+  .product-card__name
+) {
+  color: var(--gk-text) !important;
+  font-weight: 600 !important;
+}
+.shell :where(.product-cell .muted, .product-cell__text .muted) {
+  color: var(--gk-muted) !important;
+}
+
+/* Stock / warranty badges */
+.shell :where(.tag-stock, .badge-stock, .stock-ok) {
+  border-radius: 999px !important;
+  font-size: .72rem !important;
+  font-weight: 600 !important;
+}
+.shell :where(.tag-stock, .badge-stock, .stock-ok) {
+  background: rgba(0,199,88,.12) !important;
+  color: #7bf1a8 !important;
+  border: 1px solid rgba(0,199,88,.28) !important;
+}
+/* badge-new 样式见上方「上新标」块；此处不再用 violet 覆盖 */
+
+/* Row hover overall */
+.shell :where(.rank-table tbody tr:hover, .data-table tbody tr:hover) {
+  background: rgba(0,199,88,.04) !important;
+}
+
+/* 对比/比价按钮在行内 */
+.shell :where(.row-actions, .row-actions .btn, .row-actions a) {
+  font-size: .78rem !important;
+}
+.shell :where(.row-actions .btn-primary) {
+  background: linear-gradient(180deg, #00d294, #00c758) !important;
+  color: #04120a !important;
+  border: 0 !important;
+  border-radius: .5rem !important;
+}
+.shell :where(.row-actions .btn-secondary, .row-actions .btn-ghost) {
+  background: rgba(255,255,255,.03) !important;
+  border: 1px solid var(--gk-border-strong) !important;
+  color: var(--gk-text) !important;
+  border-radius: .5rem !important;
+}
+.shell :where(.row-actions .btn-secondary:hover, .row-actions .btn-ghost:hover) {
+  border-color: rgba(0,199,88,.4) !important;
+  background: rgba(0,199,88,.08) !important;
+}
+
+/* Global search button */
+.shell :where(.global-search__btn) {
+  background: linear-gradient(180deg, #00d294, #00c758) !important;
+  color: #04120a !important;
+  border: 0 !important;
+  border-radius: .5rem !important;
+  font-weight: 600 !important;
+}
+.shell :where(.global-search__btn:hover) {
+  background: linear-gradient(180deg, #00e39b, #00d274) !important;
+}
+
+/* Accordion / more toggle */
+.shell :where(.channels-toolbar__more, .ch-more-filters, .ch-more-filters__body) {
+  background: transparent !important;
+  border-color: var(--gk-border) !important;
+  color: var(--gk-text-2) !important;
+}
+
+/* Preset pills */
+.shell :where(.channels-toolbar__presets, .price-preset) {
+  background: rgba(255,255,255,.03) !important;
+  border: 1px solid var(--gk-border-strong) !important;
+  color: var(--gk-text-2) !important;
+  border-radius: .5rem !important;
+}
+.shell :where(.price-preset[data-active="true"], .price-preset.is-active) {
+  background: var(--gk-accent-soft) !important;
+  border-color: rgba(0,199,88,.4) !important;
+  color: #fff !important;
+}
+
+/* Rank index badge */
+.shell :where(.rank-index, .rank-no, .rank-badge) {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-width: 1.4rem !important;
+  height: 1.4rem !important;
+  border-radius: .35rem !important;
+  background: rgba(255,140,0,.18) !important;
+  color: #ffb96d !important;
+  border: 1px solid rgba(255,140,0,.28) !important;
+  font-weight: 700 !important;
+  font-size: .75rem !important;
+}
+
+/* ============================================================
+   V9 COVER ALL 34 UNCOVERED CLASSES (live channels audit)
+   ============================================================ */
+
+/* Brand icon */
+.shell :where(.brand-icon__img) {
+  background: rgba(255,255,255,.04) !important;
+  border-radius: 6px !important;
+}
+
+/* Container */
+.shell :where(.container) {
+  background: transparent !important;
+  color: inherit !important;
+}
+
+/* Status hint */
+.shell :where(.ch-stat__hint) {
+  color: var(--gk-faint) !important;
+  font-size: .78rem !important;
+}
+
+/* Segmented control */
+.shell :where(.ch-seg) {
+  background: rgba(255,255,255,.03) !important;
+  border: 1px solid var(--gk-border) !important;
+  border-radius: .5rem !important;
+  color: var(--gk-text-2) !important;
+}
+
+/* Disclaimer */
+.shell :where(.disclaimer) {
+  color: var(--gk-faint) !important;
+  font-size: .72rem !important;
+  background: transparent !important;
+}
+
+/* Lang switch wrapper */
+.shell :where(.lang-switch) {
+  background: transparent !important;
+  color: var(--gk-muted) !important;
+}
+
+/* Main */
+.shell :where(main, .main) {
+  background: transparent !important;
+  color: inherit !important;
+}
+
+/* Price quick card top */
+.shell :where(.price-quick__card-top) {
+  background: transparent !important;
+  border-color: var(--gk-border) !important;
+  color: var(--gk-text-2) !important;
+}
+
+/* Products platform inner */
+.shell :where(.products-platform-section__inner) {
+  background: transparent !important;
+  border-color: var(--gk-border) !important;
+}
+
+/* SEO breadcrumb */
+.shell :where(.seo-breadcrumb, .seo-breadcrumb__item, .seo-breadcrumb__current, .seo-breadcrumb__sep) {
+  color: var(--gk-faint) !important;
+  font-size: .78rem !important;
+  background: transparent !important;
+}
+.shell :where(.seo-breadcrumb a) {
+  color: var(--gk-muted) !important;
+}
+.shell :where(.seo-breadcrumb a:hover) {
+  color: #fff !important;
+}
+.shell :where(.seo-breadcrumb__current) {
+  color: var(--gk-text-2) !important;
+}
+
+/* Site feedback FAB */
+.shell :where(.site-feedback-fab, .site-feedback-fab__icon, .site-feedback-fab__label) {
+  background: var(--gk-l1) !important;
+  color: var(--gk-muted) !important;
+  border: 1px solid var(--gk-border) !important;
+}
+.shell :where(.site-feedback-fab:hover) {
+  border-color: rgba(0,199,88,.35) !important;
+  color: #fff !important;
+}
+
+/* Site feedback header btn */
+.shell :where(.site-feedback-header-btn__icon, .site-feedback-header-btn__text) {
+  color: var(--gk-muted) !important;
+  background: transparent !important;
+}
+
+/* Site footer grid */
+.shell :where(.site-footer__grid) {
+  background: transparent !important;
+  border-color: var(--gk-border) !important;
+}
+
+/* Site header ends */
+.shell :where(.site-header__end, .site-header__lead) {
+  background: transparent !important;
+  color: inherit !important;
+}
+
+/* Site rec card body/media */
+.shell :where(.site-rec-card__body, .site-rec-card__media) {
+  background: transparent !important;
+  color: var(--gk-text-2) !important;
+}
+.shell :where(.site-rec-card__media) {
+  border-radius: .5rem !important;
+  overflow: hidden !important;
+}
+
+/* Site recs grid */
+.shell :where(.site-recs__grid, .site-recs__head, .site-recs__more) {
+  background: transparent !important;
+  color: var(--gk-text-2) !important;
+  border-color: var(--gk-border) !important;
+}
+.shell :where(.site-recs__title) {
+  color: var(--gk-text) !important;
+  font-weight: 600 !important;
+}
+.shell :where(.site-recs__more) {
+  color: var(--gk-accent-2) !important;
+}
+
+/* sr-only */
+.shell :where(.sr-only) {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0,0,0,0) !important;
+  border: 0 !important;
+}
+
+/* Submission center title */
+.shell :where(.submission-center__title) {
+  color: var(--gk-text) !important;
+  font-weight: 600 !important;
+}
+
+/* Watch dock */
+.shell :where(.watch-dock, .watch-dock__sec-h, .watch-dock__tab-ico, .watch-dock__tab-label) {
+  background: transparent !important;
+  color: var(--gk-text-2) !important;
+  border-color: var(--gk-border) !important;
+}
+.shell :where(.watch-dock__sec-h) {
+  color: var(--gk-faint) !important;
+  font-size: .72rem !important;
+  text-transform: uppercase !important;
+  letter-spacing: .04em !important;
+}
+.shell :where(.watch-dock__tab-ico) {
+  opacity: .7 !important;
+}
+.shell :where(.watch-dock__tab-label) {
+  color: var(--gk-muted) !important;
+}
+.shell :where(.watch-dock__tab:hover .watch-dock__tab-label) {
+  color: #fff !important;
+}
+
+/* Content related cluster */
+.shell :where(.content-related__cluster) {
+  border-color: var(--gk-border) !important;
+  background: transparent !important;
+  color: var(--gk-text-2) !important;
+}
+
+/* Inline style color leak */
+.shell [style*="color:var(--home-ink"] {
+  color: var(--gk-text) !important;
+}
+
+/* ============================================================
+   V10 MOBILE FIX — viewport, overflow, tap targets, sticky
+   ============================================================ */
+
+/* Prevent overflow on narrow screens */
+@media (max-width: 768px) {
+  .shell,
+  html, body {
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+
+  .shell .site-header__inner,
+  .shell .container,
+  .shell .shell__main > section,
+  .shell main > section {
+    padding-left: 0.75rem !important;
+    padding-right: 0.75rem !important;
+  }
+
+  /* Premium CSS link already loaded via <head> — ensure it's not blocked */
+  .shell :where(.card, .panel, .module-card, .table-wrap, .channel-card, .offer-card, .feed-card, .section-card, .home-hero, .ch-hero, .channels-toolbar, .rank-toolbar, .price-quick, .products-platform-section) {
+    border-radius: 0.75rem !important;
+  }
+
+  /* Stack toolbars vertically */
+  .shell :where(.channels-toolbar, .rank-toolbar__top, .rank-toolbar__sorts, .channels-toolbar__dash, .channels-toolbar__more, .channels-toolbar__presets) {
+    flex-wrap: wrap !important;
+    gap: 0.5rem !important;
+  }
+
+  .shell :where(.rank-toolbar__sorts, .channels-toolbar__presets) {
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+
+  /* Table horizontal scroll */
+  .shell :where(.table-wrap, .rank-table-wrap) {
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+
+  /* Increase tap targets for mobile */
+  .shell .nav a,
+  .shell :where(.platform-tab, .rank-sort-pill, .rank-view-btn, .price-preset, .custom-select, .global-search__btn) {
+    min-height: 2.25rem !important;
+    padding: 0.5rem 0.75rem !important;
+  }
+
+  /* Header mobile adjustments */
+  .shell .site-header__end {
+    gap: 0.35rem !important;
+  }
+
+  .shell .header-actions {
+    gap: 0.35rem !important;
+  }
+
+  .shell .lang-switch__select {
+    max-width: 5rem !important;
+  }
+
+  /* Hero text sizing */
+  .shell :where(.hero h1, .home-hero h1, .page-hero h1, .hero__title, .ch-hero__title) {
+    font-size: clamp(1.5rem, 6vw, 2rem) !important;
+  }
+
+  .shell :where(.hero p, .home-hero p, .hero__lead, .ch-hero__copy) {
+    font-size: 0.9rem !important;
+  }
+
+  /* Price quick cards 2-col on mobile */
+  .shell :where(.price-quick__grid) {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  /* Product cells in list */
+  .shell :where(.product-cell) {
+    flex-wrap: wrap !important;
+  }
+
+  /* Hide some decorative elements on mobile */
+  .shell :where(.site-recs__head, .site-recs__more) {
+    display: none !important;
+  }
+
+  /* Footer stacked */
+  .shell :where(.site-footer__grid) {
+    grid-template-columns: 1fr !important;
+    text-align: center !important;
+  }
+
+  /* Sticky header fix */
+  .shell .site-header {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 100 !important;
+  }
+
+  /* Mobile nav visibility */
+  .shell :where(.mobile-nav__drawer, .mobile-nav__panel) {
+    display: block !important;
+  }
+}
+
+/* Ensure long words don't break layout */
+.shell {
+  overflow-wrap: break-word !important;
+  word-break: break-word !important;
+}
+
+/* Safe area padding for notched devices */
+@supports (padding: env(safe-area-inset-top)) {
+  .shell .site-header {
+    padding-top: env(safe-area-inset-top) !important;
+  }
+  .shell .site-footer,
+  .shell .watch-dock__panel {
+    padding-bottom: env(safe-area-inset-bottom) !important;
+  }
+}
+
+/* Disable hover effects on touch devices */
+@media (hover: none) and (pointer: coarse) {
+  .shell :where(.path-card, .module-card, .card, .channel-card, .offer-card, .price-quick__card, .site-rec-card, .home-price-pill, .home-top3__card):hover {
+    transform: none !important;
+    border-color: var(--gk-border) !important;
+    box-shadow: none !important;
+  }
+}
+
+/* Ensure premium CSS is always loaded — add a visible body rule */
+.shell body, .shell {
+  background-color: #0a0a0a !important;
+}
+
+/* ============================================================
+   Dark salvage — beat light-theme terminal hardcodes in globals
+   Root cause: globals uses .shell[data-skin="terminal"] + dark ink
+   (#121210 / #3f3f38) while this file forces dark bg. :where()
+   rules lose specificity; match terminal selector + !important.
+   ============================================================ */
+
+/* Nav */
+.shell[data-skin="terminal"] .nav a {
+  color: var(--gk-text-2) !important;
+}
+.shell[data-skin="terminal"] .nav a:hover,
+.shell[data-skin="terminal"] .nav a[data-active="true"] {
+  color: #fff !important;
+}
+
+/* Table headers */
+.shell[data-skin="terminal"] thead th,
+.shell[data-skin="terminal"] .products-price-table thead th,
+.shell[data-skin="terminal"] .channels-page .products-dense-table th,
+.shell[data-skin="terminal"] .rank-table th,
+.shell[data-skin="terminal"] .data-table th,
+.shell[data-skin="terminal"] .feed-quote-table th {
+  color: var(--gk-faint) !important;
+}
+
+/* Product / offer titles (bare strong + named classes) */
+.shell[data-skin="terminal"] .product-cell strong,
+.shell[data-skin="terminal"] .product-cell__text strong,
+.shell[data-skin="terminal"] .product-card__name,
+.shell[data-skin="terminal"] .products-price-table .col-warranty strong,
+.shell[data-skin="terminal"] .pb-goods__title,
+.shell[data-skin="terminal"] .pb-goods__title--link,
+.shell[data-skin="terminal"] .product-compare-card__title,
+.shell[data-skin="terminal"] .tools-card__title,
+.shell[data-skin="terminal"] .shop-card__name,
+.shell[data-skin="terminal"] .offer-row__title,
+.shell[data-skin="terminal"] .channel-card__title {
+  color: var(--gk-text) !important;
+}
+
+/* Listing metrics on product pages */
+.shell[data-skin="terminal"] .listing-metrics--inline,
+.shell[data-skin="terminal"] .listing-metric__label,
+.shell[data-skin="terminal"] .listing-metric__sub {
+  color: var(--gk-muted) !important;
+}
+.shell[data-skin="terminal"] .listing-metric__value {
+  color: var(--gk-text) !important;
+}
+
+/* Freshness timestamps — light-theme greens are unreadable on dark */
+.shell[data-skin="terminal"] .freshness-time--live {
+  color: #7bf1a8 !important;
+}
+.shell[data-skin="terminal"] .freshness-time--day {
+  color: #a7f3d0 !important;
+}
+.shell[data-skin="terminal"] .freshness-time--week {
+  color: var(--gk-muted) !important;
+}
+.shell[data-skin="terminal"] .freshness-time--old {
+  color: var(--gk-faint) !important;
+}
+
+/* Empty / footnote */
+.shell[data-skin="terminal"] .feed-empty,
+.shell[data-skin="terminal"] .feed-footnote,
+.shell[data-skin="terminal"] .empty-state,
+.shell[data-skin="terminal"] .empty-state p,
+.shell[data-skin="terminal"] .channels-footnote {
+  color: var(--gk-muted) !important;
+}
+
+/* Ghost buttons in row actions */
+.shell[data-skin="terminal"] .row-actions .btn-ghost {
+  color: var(--gk-text-2) !important;
+}
+.shell[data-skin="terminal"] .row-actions .btn-ghost:hover {
+  color: #fff !important;
+}
+
+/* Card/panel body text (globals reverts to light ink) */
+.shell[data-skin="terminal"] :where(.card, .panel, .module-card, .path-card, .feed-card) {
+  color: var(--gk-text-2) !important;
+}
+
+/* Product card secondary lines */
+.shell[data-skin="terminal"] .product-card__spec,
+.shell[data-skin="terminal"] .product-card__warranty,
+.shell[data-skin="terminal"] .channels-page--cursor .product-card__warranty {
+  color: var(--gk-muted) !important;
+}
+
+/* Breadcrumb */
+.shell[data-skin="terminal"] .seo-breadcrumb,
+.shell[data-skin="terminal"] .seo-breadcrumb a,
+.shell[data-skin="terminal"] .seo-breadcrumb__current {
+  color: var(--gk-muted) !important;
+}
+.shell[data-skin="terminal"] .seo-breadcrumb a:hover {
+  color: var(--gk-text) !important;
+}
+
+/* Inline fallback tokens used in JSX (e.g. channels count) */
+.shell[data-skin="terminal"] {
+  --home-ink: var(--gk-text) !important;
+  --home-text: var(--gk-text) !important;
+  --home-muted: var(--gk-muted) !important;
+}
+
+/* Placeholder */
+.shell[data-skin="terminal"] :where(input, select, textarea)::placeholder {
+  color: var(--gk-faint) !important;
+  opacity: 1 !important;
+}
+
+/* ============================================================
+   对标 priceai.cc/channels：全站字号层级（各站共用）
+   配色走 --gk-* / --pai-* token，站点差异只改 token
+   ============================================================ */
+html, body, .shell {
+  font-size: 16px;
+}
+
+.shell .nav a {
+  font-size: 0.9rem !important;
+}
+.shell :where(.btn, .btn-sm, a.btn) {
+  font-size: 0.875rem !important;
+}
+.shell :where(.input, .select, input, select, textarea) {
+  font-size: 0.9375rem !important;
+}
+
+.shell :where(h1, .page-head h1, .module-page h1, .hero h1, .home-hero h1, .ch-hero__title, .product-board-title h1) {
+  font-size: clamp(1.5rem, 2vw, 2.1rem) !important;
+  font-weight: 600 !important;
+  color: var(--gk-text) !important;
+  letter-spacing: -0.02em !important;
+  line-height: 1.25 !important;
+}
+.shell :where(h2, .page-head h2, .module-page h2, .product-board-toolbar h2) {
+  font-size: 1.15rem !important;
+  color: var(--gk-text) !important;
+}
+.shell :where(h3, .page-head h3) {
+  font-size: 1.05rem !important;
+  color: var(--gk-text) !important;
+}
+
+.shell :where(
+  .muted, .page-head__desc, .page-head p, .module-callout,
+  .product-board-subline, .product-plus-scan__lead, .channels-footnote,
+  [class*="__desc"], [class*="__hint"], [class*="__sub"], [class*="__label"]
+) {
+  font-size: 0.875rem !important;
+  line-height: 1.55 !important;
+  color: var(--gk-muted) !important;
+}
+
+.shell :where(table, .table-wrap table, .product-board-table, .products-dense-table, .rank-table, .data-table, .feed-quote-table) {
+  font-size: 0.9375rem !important;
+}
+.shell :where(thead th, .product-board-table thead th, .products-dense-table th, .rank-table th, .data-table th) {
+  font-size: 0.75rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.04em !important;
+  color: var(--gk-muted) !important;
+}
+.shell :where(td, .product-board-table td, .products-dense-table td) {
+  font-size: 0.9375rem !important;
+  color: var(--gk-text-2) !important;
+  line-height: 1.45 !important;
+}
+
+.shell :where(
+  .price, .price-value, .amount, .price-main, .price-main__yen,
+  .price-quick__price, .price-quick__yen, .ch-stat__value, .pb-price,
+  .product-board-hero__num, .product-card__amount, .product-card__currency
+) {
+  color: var(--gk-text) !important;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700 !important;
+}
+
+.product-board-page .product-board-hero__label {
+  font-size: 0.8125rem !important;
+  color: var(--gk-accent) !important;
+  letter-spacing: 0.04em !important;
+}
+.product-board-page .product-board-hero__num {
+  font-size: clamp(1.85rem, 3vw, 2.25rem) !important;
+}
+.product-board-page .product-board-hero__shop {
+  font-size: 1rem !important;
+  font-weight: 600 !important;
+  color: var(--gk-text) !important;
+}
+.product-board-page .pb-goods__title,
+.product-board-page .pb-goods__title--link,
+.product-board-page .pb-shop__name,
+.shell .product-cell strong,
+.shell .product-cell__text strong,
+.shell .shop-card__name,
+.shell .offer-row__title {
+  font-size: 0.9375rem !important;
+  font-weight: 600 !important;
+  color: var(--gk-text) !important;
+}
+.product-board-page .pb-price {
+  font-size: 1.125rem !important;
+}
+.product-board-page .pb-st,
+.product-board-page .pb-kind-label,
+.product-board-page .chip--xs,
+.product-board-page .offer-annotate__btn,
+.shell :where(.chip, .badge, .pb-pill) {
+  font-size: 0.75rem !important;
+}
+.product-board-page .pb-st--ok,
+.product-board-page .pb-kind-label--ok,
+.channels-page .product-card__stock--ok,
+.shell :where(.stock-ok, .badge-stock) {
+  background: color-mix(in srgb, var(--pai-ok) 18%, transparent) !important;
+  color: var(--pai-ok) !important;
+  border: 1px solid color-mix(in srgb, var(--pai-ok) 32%, transparent) !important;
+}
+.product-board-page .pb-st--warn,
+.product-board-page .pb-kind-label--email,
+.channels-page .product-card__stock--out,
+.shell :where(.stock-out, .badge-oos) {
+  background: color-mix(in srgb, var(--pai-oos) 14%, transparent) !important;
+  color: var(--pai-oos) !important;
+  border-color: color-mix(in srgb, var(--pai-oos) 28%, transparent) !important;
+}
+.product-board-page .pb-kind-label,
+.product-board-page .pb-kind-label--mix,
+.channels-page .product-card__warranty {
+  background: color-mix(in srgb, var(--pai-info) 14%, transparent) !important;
+  color: var(--pai-info) !important;
+  border-color: color-mix(in srgb, var(--pai-info) 28%, transparent) !important;
+}
+
+.channels-page .product-card__name {
+  font-size: 1rem !important;
+  font-weight: 600 !important;
+  color: var(--gk-text) !important;
+}
+.channels-page .product-card__spec,
+.channels-page .product-card__spec-item,
+.channels-page .product-card__price-label,
+.channels-page .product-card__meta,
+.channels-page .product-card__foot {
+  font-size: 0.8125rem !important;
+  color: var(--gk-muted) !important;
+}
+.channels-page .product-card__amount:not(.product-card__amount--muted),
+.channels-page .product-card__currency {
+  font-size: 1.25rem !important;
+}
+
+.shell .shops-index,
+.shell .shops-browser,
+.shell .shop-card,
+.shell .guide-article,
+.shell .guides-index,
+.shell .official-prices-page,
+.shell .official-api,
+.shell .tools-hub,
+.shell .feed-page,
+.shell .transit-hub,
+.shell .module-page,
+.shell .stat-card {
+  font-size: 0.9375rem;
+  color: var(--gk-text-2);
+}
+.shell .stat-card strong,
+.shell .ch-stat__value {
+  font-size: 1.35rem !important;
+  color: var(--gk-text) !important;
+  font-weight: 700 !important;
+}
+
+/* grokcode：锐利终端，价格白字，mint 强调 */
+.shell { --gk-radius: 0.5rem; }
