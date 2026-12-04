@@ -1,0 +1,44 @@
+[
+  {
+    "title": "中转站导航网",
+    "url": "https://fusuzhenxin.github.io/relay-ai-directory/",
+    "sitemap": "https://fusuzhenxin.github.io/relay-ai-directory/sitemap.xml",
+    "pages": 3
+  },
+  {
+    "title": "Claude 中转站排行",
+    "url": "https://fusuzhenxin.github.io/relay-claude-ranking/",
+    "sitemap": "https://fusuzhenxin.github.io/relay-claude-ranking/sitemap.xml",
+    "pages": 3
+  },
+  {
+    "title": "AI 中转站比价网",
+    "url": "https://fusuzhenxin.github.io/relay-price-compare/",
+    "sitemap": "https://fusuzhenxin.github.io/relay-price-compare/sitemap.xml",
+    "pages": 3
+  },
+  {
+    "title": "AI 中转站推荐",
+    "url": "https://fusuzhenxin.github.io/relay-aizhongzhuanzhan/",
+    "sitemap": "https://fusuzhenxin.github.io/relay-aizhongzhuanzhan/sitemap.xml",
+    "pages": 12
+  },
+  {
+    "title": "API Ranking",
+    "url": "https://fusuzhenxin.github.io/relay-apiranking/",
+    "sitemap": "https://fusuzhenxin.github.io/relay-apiranking/sitemap.xml",
+    "pages": 348
+  },
+  {
+    "title": "API 搜",
+    "url": "https://fusuzhenxin.github.io/relay-apisou/",
+    "sitemap": "https://fusuzhenxin.github.io/relay-apisou/sitemap.xml",
+    "pages": 214
+  },
+  {
+    "title": "Help AIO",
+    "url": "https://fusuzhenxin.github.io/relay-helpaio/",
+    "sitemap": "https://fusuzhenxin.github.io/relay-helpaio/sitemap.xml",
+    "pages": 62
+  }
+]
